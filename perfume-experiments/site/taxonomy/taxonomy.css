@@ -1,0 +1,64 @@
+/* /taxonomy — on top of the shared tokens in ../assets/css/style.css */
+.tx { padding-top: clamp(20px, 3vw, 44px); padding-bottom: clamp(40px, 5vw, 80px); }
+.tx__head { display: flex; flex-direction: column; gap: 14px; max-width: 72ch; margin-bottom: clamp(28px, 3.5vw, 56px); }
+
+.tx__bar { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 12px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: clamp(16px, 2vw, 32px); }
+.tx__group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tx__pills, .tx__modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.tx__bar .pill { height: 34px; padding: 0 14px; }
+.tx__bar .pill[aria-checked="true"] { background: var(--ink); color: #fff; }
+
+/* grid: one row per group */
+.tx__groups { display: flex; flex-direction: column; gap: clamp(36px, 5vw, 72px); }
+.tx__gh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.tx__gh h2 { font-size: var(--t-m); line-height: 1; }
+.tx__gh span { font-size: var(--t-s); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tx__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(112px, 11vw, 168px), 1fr)); gap: 22px var(--gutter); }
+
+.bt { appearance: none; border: 0; background: none; padding: 0; font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+.bt__img { position: relative; aspect-ratio: 3 / 4; background: var(--paper); transition: scale var(--d-press) var(--spring-interactive); }
+.bt__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.bt__img .ph-missing { position: absolute; inset: 12%; border-radius: var(--radius); background: var(--tone); display: grid; place-items: center; font-size: var(--t-s); color: var(--muted); text-align: center; padding: 8px; }
+.bt:active .bt__img { scale: 0.97; }
+.bt__cap { display: flex; flex-direction: column; gap: 1px; font-size: 0.75rem; line-height: 1.25; }
+.bt__brand { color: var(--muted); }
+.bt__ml { color: var(--muted); font-variant-numeric: tabular-nums; }
+.bt:hover .bt__name, .bt:focus-visible .bt__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
+/* plot: price per ml (up) against ornament level (across) */
+.tx__plot { position: relative; height: min(78svh, 820px); min-height: 520px; margin-left: 56px; margin-top: 60px; }
+/* centred on its point with margins (not a transform), so Flip's own transforms stay free */
+.tx__plot .bt { --w: clamp(44px, 4.2vw, 68px); position: absolute; width: var(--w); margin-left: calc(var(--w) / -2); margin-top: calc(var(--w) * -0.6667); gap: 0; }
+.tx__plot .bt__cap { display: none; }
+.tx__plot .bt:hover { z-index: 3; }
+.tx__plot .bt:hover .bt__img { scale: 1.12; }
+.axis { position: absolute; font-size: var(--t-s); color: var(--muted); font-variant-numeric: tabular-nums; pointer-events: none; }
+.axis--y { left: -56px; transform: translateY(-50%); }
+.axis--x { bottom: -34px; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.axis--title-y { left: -56px; top: -44px; color: var(--ink); }
+.axis--title-x { right: 0; bottom: -62px; color: var(--ink); }
+.trend { position: absolute; height: 3px; background: var(--ink); border-radius: 2px; transform-origin: 0 50%; pointer-events: none; }
+.median { position: absolute; width: 40px; height: 2px; background: var(--line); transform: translate(-50%, -50%); pointer-events: none; }
+.tx__plotnote { margin-top: 96px; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 16px; }
+.tx__plotnote p { grid-column: span 4; font-size: var(--t-s); }
+.tx__plotnote b { display: block; font-weight: inherit; font-size: var(--t-l); line-height: 1; margin-bottom: 8px; }
+@media (max-width: 1023px) { .tx__plotnote p { grid-column: 1 / -1; } }
+
+/* detail */
+.tx__detail { border: 0; padding: 0; border-radius: var(--radius); width: min(860px, calc(100vw - 2 * var(--gutter))); max-height: calc(100svh - 2 * var(--gutter)); color: var(--ink); }
+.tx__detail::backdrop { background: rgba(255, 255, 255, 0.86); }
+.dt { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--gutter); padding: clamp(16px, 2vw, 28px); }
+@media (max-width: 699px) { .dt { grid-template-columns: 1fr; } }
+.dt__img { position: relative; aspect-ratio: 3 / 4; }
+.dt__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.dt__info { display: flex; flex-direction: column; gap: 14px; }
+.dt__info h2 { font-size: var(--t-l); line-height: 1; }
+.dt__list { display: grid; grid-template-columns: minmax(96px, 1fr) 2fr; gap: 6px var(--gutter); font-size: var(--t-s); }
+.dt__list dt { color: var(--muted); }
+.dt__close { align-self: flex-start; }
+.dt__src { font-size: 0.75rem; color: var(--muted); overflow-wrap: anywhere; }
+
+.tx__foot { margin-top: clamp(64px, 8vw, 140px); display: flex; flex-direction: column; gap: 10px; }
+.tx__sources { columns: 2; column-gap: var(--gutter); font-size: 0.7rem; overflow-wrap: anywhere; }
+.tx__sources li { break-inside: avoid; margin-bottom: 4px; }
+@media (max-width: 699px) { .tx__sources { columns: 1; } }

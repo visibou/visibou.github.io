@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiments</title>
+  <meta name="description" content="Five experiments from the making of a niche perfume brand: what a perfume's value is really made of.">
+  <link rel="preload" href="site/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site/assets/css/style.css">
+  <link rel="stylesheet" href="index.css">
+  <script>document.documentElement.classList.toggle('motion', !matchMedia('(prefers-reduced-motion: reduce)').matches);</script>
+</head>
+<body>
+  <main>
+    <header class="hero wrap">
+      <div>
+        <h1 class="hero__title d-hero" id="title"></h1>
+        <div class="grid12 hero__foot">
+          <p class="lede" id="lede"></p>
+          <p class="small muted" id="meta"></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- the index: every row opens its experiment full screen -->
+    <nav class="toc wrap" aria-label="Experiments">
+      <ol id="toc"></ol>
+    </nav>
+
+    <!-- one entry per experiment: what, why, what I learned -->
+    <div id="entries"></div>
+  </main>
+
+  <!-- the full-screen viewer -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
+    <div class="viewer__bar">
+      <p class="viewer__id"><span class="viewer__n" id="v-n"></span><span id="v-title"></span></p>
+      <div class="viewer__ctl">
+        <button class="pill pill--sm" type="button" id="v-prev" aria-label="Previous experiment">←</button>
+        <button class="pill pill--sm" type="button" id="v-next" aria-label="Next experiment">→</button>
+        <button class="pill pill--sm" type="button" id="v-fs">Full screen</button>
+        <a class="pill pill--sm" id="v-tab" target="_blank" rel="noopener">New tab</a>
+        <button class="pill pill--sm pill--ink" type="button" id="v-close">Close</button>
+      </div>
+    </div>
+    <iframe class="viewer__frame" id="v-frame" title="Experiment" allow="fullscreen; autoplay"></iframe>
+  </div>
+
+  <script src="site/assets/vendor/gsap.min.js"></script>
+  <script src="content.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

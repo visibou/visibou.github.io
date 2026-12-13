@@ -1,0 +1,10 @@
+Fonts bundled with this site
+
+Geist and Geist Pixel (Square, Circle, Triangle, Grid, Line)
+Copyright (c) Vercel. Licensed under the SIL Open Font License 1.1.
+
+Archivo (variable, wght + wdth)
+Copyright The Archivo Project Authors. Licensed under the SIL Open Font License 1.1.
+Via @fontsource-variable/archivo.
+
+Full licence text: https://openfontlicense.org

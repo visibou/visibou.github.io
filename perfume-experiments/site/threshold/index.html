@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luxury Threshold</title>
+  <meta name="description" content="Experiment 3: an invented luxury perfume bottle, stripped of its luxury codes one at a time. Where does it stop looking expensive?">
+  <link rel="preload" href="../assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=202611161117">
+  <link rel="stylesheet" href="threshold.css?v=202611161117">
+  <style>
+    /* the silkscreen mark on the bottle uses the wide face, so it is loaded here too */
+    @font-face { font-family: 'Archivo Wide'; src: url('../assets/fonts/Archivo-Wide.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  </style>
+</head>
+<body>
+  <main class="th wrap">
+    <header class="th__head">
+      <h1 class="d-xl">The luxury threshold.</h1>
+      <p class="lede">An invented bottle with every luxury code switched on. Strip them away one at a time. Where does it stop looking expensive?</p>
+    </header>
+
+    <div class="th__body">
+      <div class="th__stage" id="stage" aria-label="A 3D perfume bottle and its box. Drag to turn it a little.">
+        <p class="th__readout" aria-live="polite"><span id="ro-step">Step 0/8</span><span id="ro-weight">Bottle + cap 365 g</span><span id="ro-cap">Cap closed</span></p>
+      </div>
+
+      <aside class="th__side">
+        <div class="th__controls">
+          <button class="pill pill--ink" id="strip" type="button">Strip next</button>
+          <button class="pill" id="back" type="button">Put back</button>
+          <button class="pill" id="capbtn" type="button">Open / close cap</button>
+        </div>
+        <ol class="steps" id="steps" aria-label="Luxury codes"></ol>
+        <div class="now" aria-live="polite">
+          <p class="now__title" id="now-title">Full luxury</p>
+          <p class="now__row"><span class="muted">Luxury</span><span id="now-from"></span></p>
+          <p class="now__row" id="now-to-row"><span class="muted">Stripped</span><span id="now-to"></span></p>
+          <p class="now__note muted" id="now-note"></p>
+        </div>
+        <p class="question" id="question">Where did it stop looking expensive?</p>
+      </aside>
+    </div>
+
+    <footer class="th__foot small muted">
+      <p>Keys: → strip · ← put back · space opens the cap (with sound). Drag the scene to turn it.</p>
+      <p>Sources: glass weights from supplier listings (premium 100 ml bottles ~290–315 g, light 120–180 g); zinc-alloy caps ~50 g (supplier listing); flint grades and iron tint (glass makers' guides); magnetic and zamak caps (Beauty Packaging). Plastic cap weight is an estimate. The bottle, the "N°00" mark and the "Royal Intense" sticker are invented.</p>
+    </footer>
+  </main>
+  <script src="threshold.js?v=202611161117"></script>
+</body>
+</html>

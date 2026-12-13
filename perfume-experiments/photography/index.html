@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI studio photography</title>
+  <meta name="description" content="Seven real perfume bottles, shot in a studio that never existed.">
+  <link rel="preload" href="../site/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site/assets/css/style.css">
+  <style>
+    .ph-head { padding-top: clamp(48px, 7vw, 120px); }
+    .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: clamp(32px, 4vw, 64px); }
+    .bar .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill[aria-checked="true"] { background: var(--ink); color: #fff; }
+    .gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--gutter) * 2) var(--gutter); }
+    @media (max-width: 1023px) { .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 599px) { .gal { grid-template-columns: 1fr; } }
+    .shot { display: flex; flex-direction: column; gap: 12px; }
+    /* generated images arrive in two shapes (square and portrait): one 4:5 frame holds both, uncropped */
+    .shot .ph { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--paper);
+      transition: background-color var(--d-smooth) var(--spring-smooth); }
+    .raw .shot .ph { background: var(--tone); }
+    .shot .ph img { transition: opacity 300ms var(--spring-smooth); }
+    .shot .ph .is-raw { opacity: 0; }
+    .raw .shot .ph .is-raw { opacity: 1; }
+    .raw .shot .ph .is-web { opacity: 0; }
+    .cap { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: var(--t-s); }
+    .cap .r { text-align: right; font-variant-numeric: tabular-nums; }
+    .cap .m { color: var(--muted); }
+    .foot { padding-block: clamp(80px, 10vw, 160px) clamp(40px, 5vw, 72px); display: flex; flex-direction: column; gap: 16px; font-size: var(--t-s); }
+    .foot .tag { align-self: flex-start; height: 36px; padding: 0 16px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="head ph-head">
+      <h1 class="d-xl">A studio that never existed.</h1>
+      <p class="lede">Seven real bottles, from a €21 dupe to a €330 niche icon. One prompt, one light, one tilted angle, one white sweep. Nothing here was photographed.</p>
+    </header>
+
+    <div class="bar">
+      <div class="pills" role="radiogroup" aria-label="Version">
+        <button class="pill" type="button" role="radio" aria-checked="true" data-v="web">Cleaned for the site</button>
+        <button class="pill" type="button" role="radio" aria-checked="false" data-v="raw">As generated</button>
+      </div>
+      <p class="small muted" id="hint">Cleaned: every background pushed to pure white, so the bottles float on the page.</p>
+    </div>
+
+    <div class="gal" id="gal"></div>
+
+    <footer class="foot muted">
+      <p class="tag tag--quiet">AI-generated with Nano Banana. Not official brand photography.</p>
+      <p>Prices: EU retail, November 2026, from Take It Apart’s sources.</p>
+    </footer>
+  </main>
+
+  <script src="../site/assets/js/data.js"></script>
+  <script>
+  (function () {
+    const D = window.TIA, B = Object.fromEntries(D.bottles.map(b => [b.id, b]));
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const eur = n => '€' + n.toFixed(0);
+    const price = ([a, b]) => a === b ? eur(a) : eur(a) + '–' + eur(b).slice(1);
+    // cheapest to dearest: the treatment doesn't change with the price
+    const ids = D.order.slice().sort((a, b) => B[a].price[0] - B[b].price[0]);
+    document.getElementById('gal').innerHTML = ids.map(id => {
+      const b = B[id], name = b.brand + ' ' + b.name;
+      return '<figure class="shot"><div class="ph">' +
+        '<img class="is-web" src="../site/assets/images/web/' + b.img + '" alt="' + esc(name) + ', AI-generated studio shot">' +
+        '<img class="is-raw" src="../site/assets/images/' + b.img + '" alt="" loading="lazy">' +
+        '</div><figcaption class="cap"><span>' + esc(name) + '</span><span class="r">' + price(b.price) + '</span>' +
+        '<span class="m">' + esc(b.role) + '</span><span class="m r">' + b.ml + ' ml</span></figcaption></figure>';
+    }).join('');
+    const hints = {
+      web: 'Cleaned: every background pushed to pure white, so the bottles float on the page.',
+      raw: 'As generated: each image came back on its own white, some square, some portrait.'
+    };
+    document.querySelectorAll('[data-v]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-checked', String(x === btn)));
+      document.body.classList.toggle('raw', btn.dataset.v === 'raw');
+      document.getElementById('hint').textContent = hints[btn.dataset.v];
+    }));
+  })();
+  </script>
+</body>
+</html>

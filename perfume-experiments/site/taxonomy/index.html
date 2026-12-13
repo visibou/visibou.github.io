@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bottle Taxonomy</title>
+  <meta name="description" content="Experiment 4: forty perfume bottles, sorted by how they signal value. Group them by any code, or plot price against ornament.">
+  <link rel="preload" href="../assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css?v=202611161117">
+  <link rel="stylesheet" href="taxonomy.css?v=202611161117">
+</head>
+<body>
+  <main class="tx wrap">
+    <header class="tx__head">
+      <h1 class="d-xl">The bottle taxonomy.</h1>
+      <p class="lede" id="lede">Forty bottles, from dupes to niche icons, sorted by how they signal value. Group them by any code. Or plot price against decoration, and test the idea that the more expensive a bottle is, the less it decorates itself.</p>
+    </header>
+
+    <div class="tx__bar">
+      <div class="tx__group">
+        <span class="small muted">Group by</span>
+        <div class="tx__pills" id="groupby" role="radiogroup" aria-label="Group by"></div>
+      </div>
+      <div class="tx__modes" role="radiogroup" aria-label="View">
+        <button class="pill" type="button" role="radio" data-mode="grid" aria-checked="true">Grid</button>
+        <button class="pill" type="button" role="radio" data-mode="plot" aria-checked="false">Plot price × ornament</button>
+      </div>
+    </div>
+
+    <section class="tx__view" id="view" aria-live="polite"></section>
+    <aside class="tx__plotnote" id="plotnote" hidden></aside>
+
+    <dialog class="tx__detail" id="detail" aria-label="Bottle details"></dialog>
+
+    <footer class="tx__foot small muted">
+      <p>Product images © their respective brands, used here for non-commercial educational analysis in a university project.</p>
+      <p>Prices: EU retail per ml, November 2026 (see research/taxonomy_data.json for every source). Visual codes (shape, glass, cap, typography, ornament) are our own coding from the packshots.</p>
+      <ol class="tx__sources" id="sources"></ol>
+    </footer>
+  </main>
+
+  <script src="../assets/vendor/gsap.min.js"></script>
+  <script src="../assets/vendor/Flip.min.js"></script>
+  <script src="data.js?v=202611161117"></script>
+  <script src="taxonomy.js?v=202611161117"></script>
+</body>
+</html>

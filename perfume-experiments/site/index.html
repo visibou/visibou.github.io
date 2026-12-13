@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take It Apart</title>
+  <meta name="description" content="Seven fragrances, from a €21 dupe to a €330 niche icon, taken apart. What you pay for isn't what's inside.">
+  <link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=202611161117">
+  <script>document.documentElement.classList.toggle('motion', !matchMedia('(prefers-reduced-motion: reduce)').matches);</script>
+</head>
+<body>
+  <main>
+    <!-- HERO -->
+    <header class="hero wrap">
+      <div>
+        <h1 class="hero__title d-hero" aria-label="Take it apart."><span class="line" data-split>Take it</span><span class="line" data-split>apart.</span></h1>
+        <div class="grid12 hero__foot">
+          <p class="lede">Seven bottles, from a €21 dupe to a €330 niche icon. We took the price apart, not just the perfume.</p>
+          <p class="small muted">€21 to €330 a bottle<br>€0,50 to €7 of perfume inside</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- THE LINEUP -->
+    <section class="section wrap" id="lineup">
+      <div class="head">
+        <h2 class="d-xl">Seven bottles.</h2>
+        <p class="lede">Two niche, two designer, two dupes and one cult molecule. Guess which one is worth €330.</p>
+      </div>
+      <div class="wall" id="wall"></div>
+    </section>
+
+    <!-- WHERE THE MONEY GOES -->
+    <section class="section wrap" id="money">
+      <div class="head">
+        <h2 class="d-xl">You're not paying for the perfume.</h2>
+        <p class="lede">Where the money goes in a €150 designer bottle, a €150 niche bottle and a €30 dupe. The perfume is the thinnest slice every time. Even in the dupe, most of what you pay is the shop, the selling and the brand.</p>
+      </div>
+      <div class="split" id="split"></div>
+      <p class="note" style="margin-top: 40px">Illustrative splits built from published industry ranges: juice 1–10% of retail, packaging 5–20%, marketing 30–50% for designer brands and 10–20% for niche, retailer margin 40–60%. No dupe house publishes its costs, so the dupe bar is our estimate: the perfume from our juice calculation for Lattafa Asad (~€0,70–1,80), marketing at typical TikTok Shop beauty commissions (10–20%), and the savings dupe brands themselves describe (no retailer markup, no celebrity marketing, cheaper packaging).</p>
+    </section>
+
+    <!-- THE JUICE -->
+    <section class="section wrap" id="juice">
+      <div class="head">
+        <h2 class="d-xl">What's actually inside.</h2>
+        <p class="lede">An estimate of the perfume in each bottle: millilitres, times oil concentration, times what that grade of fragrance oil costs per kilo, plus the alcohol. Not exact. Close enough to make the point.</p>
+      </div>
+      <div class="juice" id="jrows"></div>
+      <div class="mega">
+        <p class="mega__num" id="mega">~€3</p>
+        <p class="mega__txt">The average perfume inside these seven bottles. The average bottle costs €140.</p>
+      </div>
+      <p class="note" style="margin-top: 40px" id="juice-note"></p>
+    </section>
+
+    <!-- DESIGN CODES -->
+    <section class="section wrap" id="codes">
+      <div class="head">
+        <h2 class="d-xl">So what are you paying for? Design.</h2>
+        <p class="lede">Pick a bottle. Read its codes: the name, the type, the glass, the cap, the face, the story, the shop. And the signal only insiders catch.</p>
+      </div>
+      <div class="picker" id="picker" role="tablist" aria-label="Bottle"></div>
+      <div class="codes grid12" id="codes-panel" aria-live="polite">
+        <div class="codes__ph"><div class="ph"><img id="codes-img" alt=""></div></div>
+        <div class="codes__info" id="codes-info"></div>
+      </div>
+    </section>
+
+    <!-- DUPES -->
+    <section class="section wrap" id="dupes">
+      <div class="head">
+        <h2 class="d-xl">The box can't tell them apart.</h2>
+        <p class="lede">Dupe houses copy the smell and skip the story. Everything both boxes declare turns black. They're common ingredients, so this isn't proof of one formula: a dupe is a dupe because people can't tell them apart by smell. The perfume inside costs about the same. The bottles don't.</p>
+      </div>
+      <div class="pairs" id="pairs"></div>
+    </section>
+
+    <!-- IYKYK -->
+    <section class="section wrap" id="iykyk">
+      <div class="head">
+        <h2 class="d-xl">If you know, you know.</h2>
+        <p class="lede">Molecule 01 is one synthetic molecule, Iso E Super, in alcohol. Dior and Chanel print the same molecule on their boxes, under its chemical name. The niche bottle doesn't sell a new smell. It sells knowing the name.</p>
+      </div>
+      <div class="iykyk grid12">
+        <div class="iykyk__ph"><div class="ph"><img class="print" src="assets/images/web/molecules01.jpg" alt="Escentric Molecules Molecule 01 bottle" loading="lazy"></div></div>
+        <div class="iykyk__cards">
+          <div class="ic"><span class="ic__k">On the Bleu de Chanel EDT box, 4th ingredient</span><span class="ic__v">Tetramethyl acetyl&shy;octahydro&shy;naphthalenes</span><span class="ic__n">€1,28–1,40 / ml</span></div>
+          <div class="ic"><span class="ic__k">On the Sauvage Elixir box, before water</span><span class="ic__v">Tetramethyl acetyl&shy;octahydro&shy;naphthalenes</span><span class="ic__n">€2,17–2,97 / ml</span></div>
+          <div class="ic ic--ink"><span class="ic__k">On the Molecule 01 bottle, the whole idea</span><span class="ic__v">Iso E Super</span><span class="ic__n">€1,30–1,60 / ml</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADE SECRETS -->
+    <section class="section wrap" id="secrets">
+      <div class="head">
+        <h2 class="d-xl">The secret is part of the product.</h2>
+        <p class="lede">By law a box lists only allergens. The signature hides in one word. And the more you pay, the less you're told.</p>
+      </div>
+      <div class="parfum">
+        <p class="parfum__word">Parfum</p>
+        <p class="parfum__note">The black box on every label. Formulas are trade secrets, the only part of a perfume a brand can truly own.</p>
+      </div>
+      <div class="counts">
+        <div class="count"><span class="count__num" data-count="10">10</span><span class="count__label">Ingredients declared on the €21 Lattafa Asad box</span></div>
+        <div class="count"><span class="count__num" data-count="5">5</span><span class="count__label">Ingredients declared on the €145 Fugazzi Parfum 1 box</span></div>
+      </div>
+    </section>
+
+    <!-- CLOSER -->
+    <section class="closer wrap">
+      <h2 class="d-hero">The difference isn't in the bottle. <span class="closer__l2">It's on it.</span></h2>
+      <div class="proofs grid12">
+        <p><span>Same label.</span>Nothing a dupe's box declares sets it apart from the original's. The perfume inside costs about €0,50 to €7, whatever the price.</p>
+        <p><span>Different price.</span>€21 to €330 a bottle. The gap is retail, advertising, the object and the name.</p>
+        <p><span>What you pay for.</span>Design, a trade secret, and knowing what to ask for.</p>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="sources wrap" aria-labelledby="src-h">
+      <h2 id="src-h">Sources</h2>
+      <ol id="sources"></ol>
+      <p class="sources__ai">Images: AI-generated for this study. Not official brand photography.</p>
+    </section>
+  </main>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/data.js?v=202611161117"></script>
+  <script src="assets/js/main.js?v=202611161117"></script>
+</body>
+</html>
