@@ -1,0 +1,70 @@
+/* Local Hero — design tokens. Day is the default theme. */
+:root, [data-theme="day"] {
+  /* semantic tokens are re-declared in both theme blocks so a nested data-theme flips everything */
+  /* main colours */
+  --hero-green: #325451;
+  --butter: #f0ecc8;
+  --ink: #171d1b;
+  --flash: #ecebe7;
+  /* day accents */
+  --honey: #d49a4c;
+  --terracotta: #ad4c2a;
+  --rose: #e2a3a6;
+  --sky: #9cc3e6;
+  /* night accents */
+  --sodium: #ffb13b;
+  --club-red: #ff4a33;
+  --neon: #ff5fa2;
+  --electric: #5f7cff;
+  /* semantic (Day values) */
+  --surface: var(--butter);
+  --surface-alt: var(--flash);
+  --text: var(--ink);
+  --text-muted: #55605d;
+  --mark: var(--hero-green);
+  --gold: var(--honey);
+  --on-gold: var(--ink);
+  --red: var(--terracotta);
+  --on-red: var(--butter);
+  --pink: var(--rose);
+  --on-pink: var(--ink);
+  --blue: var(--sky);
+  --on-blue: var(--ink);
+  --accent: var(--red);
+  --on-accent: var(--on-red);
+  --line: #171d1b33;
+  --focus: var(--hero-green);
+}
+[data-theme="night"] {
+  /* every semantic token is re-declared so nested Night sections resolve correctly */
+  --surface: var(--ink);
+  --surface-alt: var(--hero-green);
+  --text: var(--flash);
+  --text-muted: #a3aaa6;
+  --mark: var(--flash);
+  --gold: var(--sodium);
+  --on-gold: var(--ink);
+  --red: var(--club-red);
+  --on-red: var(--ink);
+  --pink: var(--neon);
+  --on-pink: var(--ink);
+  --blue: var(--electric);
+  --on-blue: var(--ink);
+  --accent: var(--red);
+  --on-accent: var(--on-red);
+  --line: #ecebe733;
+  --focus: var(--flash);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --poster-margin: 2.7%;
+  --poster-lockup: 20%;
+  --radius-none: 0px;
+  --radius-full: 9999px;
+  --font-sans: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
